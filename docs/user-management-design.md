@@ -53,8 +53,8 @@ Author: Rehan Kahawita
 - GET /api/users/:id - Retrieves details of a selected user.
 - DELETE /api/users/:id - Allows an administrator to delete a user account.
 
-Registration and login are publicly accessible. Profile 
-operations and logout require authentication. Admin 
+Registration and login are publicly accessible. Profile
+operations and logout require authentication. Admin
 operations are restricted to administrators.
 
 ## 4. Role-Based Access Control
