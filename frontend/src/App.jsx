@@ -1,15 +1,20 @@
 
 import { useEffect, useState } from "react";
+import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
 import "./App.css";
 
 function App() {
+
     const [status, setStatus] = useState("connecting");
 
     useEffect(() => {
+
         const controller = new AbortController();
 
         async function checkBackend() {
+
             try {
+
                 const response = await fetch("/api/health", {
                     signal: controller.signal
                 });
@@ -25,21 +30,33 @@ function App() {
                         ? "connected"
                         : "disconnected"
                 );
+
             } catch (error) {
+
                 if (error.name !== "AbortError") {
                     setStatus("disconnected");
                 }
+
             }
+
         }
 
         checkBackend();
 
         return () => controller.abort();
+
     }, []);
 
+    if (window.location.pathname === "/discover") {
+        return <DiscoverEventsPage />;
+    }
+
     return (
+
         <main className="app">
+
             <section className="welcome">
+
                 <h1>EventHub</h1>
 
                 <p className="subtitle">
@@ -55,6 +72,7 @@ function App() {
                     className={`connection-status ${status}`}
                     role="status"
                 >
+
                     <span className="status-dot"></span>
 
                     {status === "connecting"
@@ -65,9 +83,13 @@ function App() {
 
                     {status === "disconnected"
                         && "Backend unavailable"}
+
                 </div>
+
             </section>
+
         </main>
+
     );
 }
 
