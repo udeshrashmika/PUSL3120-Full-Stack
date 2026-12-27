@@ -1,0 +1,99 @@
+.signin-form h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    color: var(--auth-text);
+}
+
+.signin-subtitle {
+    margin: 0 0 24px;
+    color: var(--auth-muted);
+    font-size: 15px;
+}
+
+.signin-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signin-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signin-form input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid var(--auth-border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--auth-text);
+}
+
+.signin-form input:focus {
+    outline: 2px solid var(--auth-primary);
+    outline-offset: 2px;
+}
+
+.signin-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--auth-muted);
+    font-size: 13px;
+}
+
+.signin-meta a,
+.signin-meta span[aria-disabled="true"] {
+    color: var(--auth-primary);
+    text-decoration: none;
+}
+
+.signin-primary,
+.signin-secondary {
+    min-height: 46px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.signin-primary {
+    background: var(--auth-primary);
+    color: #ffffff;
+    border: 1px solid var(--auth-primary);
+}
+
+.signin-secondary {
+    background: #ffffff;
+    color: var(--auth-text);
+    border: 1px solid var(--auth-border);
+}
+
+.signin-primary:hover {
+    background: #4432c6;
+}
+
+.signin-register {
+    margin-top: 14px;
+}
+
+.signin-note,
+.signin-notice {
+    margin: 18px 0 0;
+    padding: 12px;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    background: #f5f3ff;
+    color: #62549b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .signin-form h1 {
+        font-size: 27px;
+    }
+}
