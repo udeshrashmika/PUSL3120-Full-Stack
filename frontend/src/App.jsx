@@ -1,15 +1,25 @@
-
 import { useEffect, useState } from "react";
+
+import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
+import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
+import MyEventsPage from "./pages/events/MyEventsPage.jsx";
+import CreateEventPage from "./pages/events/CreateEventPage.jsx";
+import EditEventPage from "./pages/events/EditEventPage.jsx";
+
 import "./App.css";
 
 function App() {
+
     const [status, setStatus] = useState("connecting");
 
     useEffect(() => {
+
         const controller = new AbortController();
 
         async function checkBackend() {
+
             try {
+
                 const response = await fetch("/api/health", {
                     signal: controller.signal
                 });
@@ -25,21 +35,83 @@ function App() {
                         ? "connected"
                         : "disconnected"
                 );
+
             } catch (error) {
+
                 if (error.name !== "AbortError") {
                     setStatus("disconnected");
                 }
+
             }
+
         }
 
         checkBackend();
 
         return () => controller.abort();
+
     }, []);
 
+    const pathname = window.location.pathname;
+
+    if (
+        pathname === "/discover" ||
+        pathname === "/discover/"
+    ) {
+        return <DiscoverEventsPage />;
+    }
+
+
+    if (
+        pathname === "/organizer/events/create" ||
+        pathname === "/organizer/events/create/"
+    ) {
+        return <CreateEventPage />;
+    }
+
+
+    const editEventRoute = pathname.match(
+        /^\/organizer\/events\/([^/]+)\/edit\/?$/
+    );
+
+    if (editEventRoute) {
+
+        return (
+            <EditEventPage
+                eventId={editEventRoute[1]}
+            />
+        );
+
+    }
+
+
+    if (
+        pathname === "/organizer/events" ||
+        pathname === "/organizer/events/"
+    ) {
+        return <MyEventsPage />;
+    }
+
+    const eventRoute = pathname.match(
+        /^\/events\/([^/]+)\/?$/
+    );
+
+    if (eventRoute) {
+
+        return (
+            <EventDetailsPage
+                eventId={eventRoute[1]}
+            />
+        );
+
+    }
+
     return (
+
         <main className="app">
+
             <section className="welcome">
+
                 <h1>EventHub</h1>
 
                 <p className="subtitle">
@@ -55,6 +127,7 @@ function App() {
                     className={`connection-status ${status}`}
                     role="status"
                 >
+
                     <span className="status-dot"></span>
 
                     {status === "connecting"
@@ -65,10 +138,15 @@ function App() {
 
                     {status === "disconnected"
                         && "Backend unavailable"}
+
                 </div>
+
             </section>
+
         </main>
+
     );
+
 }
 
 export default App;
