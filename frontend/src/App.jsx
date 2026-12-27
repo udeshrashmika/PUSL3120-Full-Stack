@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
 import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
+import MyEventsPage from "./pages/events/MyEventsPage.jsx";
 
 import "./App.css";
 
@@ -58,6 +59,15 @@ function App() {
     ) {
 
         return <DiscoverEventsPage />;
+
+    }
+
+    if (
+        pathname === "/organizer/events" ||
+        pathname === "/organizer/events/"
+    ) {
+
+        return <MyEventsPage />;
 
     }
 
