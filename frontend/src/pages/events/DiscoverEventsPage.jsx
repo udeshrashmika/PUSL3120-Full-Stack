@@ -1,54 +1,19 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import heroImage from "../../assets/events/discover-hero.png";
-import musicImage from "../../assets/events/sunset-sessions.png";
-import technologyImage from "../../assets/events/future-forward.png";
-import foodImage from "../../assets/events/street-food.png";
+
+import {
+    events,
+    readSavedEvents,
+    writeSavedEvents
+} from "./eventData.js";
+
 import "./DiscoverEventsPage.css";
 
 const categories = [
     "Music",
     "Technology",
     "Food & Culture"
-];
-
-const events = [
-    {
-        id: 1,
-        title: "Sunset Sessions",
-        category: "Music",
-        day: "23",
-        month: "JAN",
-        date: "Sat, 23 Jan 2027 · 6:00 PM",
-        venue: "Beachside Open Air, Mount Lavinia",
-        location: "Mount Lavinia",
-        price: "LKR 2,500",
-        image: musicImage
-    },
-    {
-        id: 2,
-        title: "Future Forward 2027",
-        category: "Technology",
-        day: "30",
-        month: "JAN",
-        date: "Sat, 30 Jan 2027 · 9:00 AM",
-        venue: "City Convention Hall, Colombo",
-        location: "Colombo",
-        price: "LKR 1,800",
-        image: technologyImage
-    },
-    {
-        id: 3,
-        title: "Colombo Street Food Fest",
-        category: "Food & Culture",
-        day: "06",
-        month: "FEB",
-        date: "Sat, 6 Feb 2027 · 11:00 AM",
-        venue: "Waterfront Festival Grounds, Colombo",
-        location: "Colombo",
-        price: "Free entry",
-        image: foodImage
-    }
 ];
 
 function DiscoverEventsPage() {
@@ -63,9 +28,20 @@ function DiscoverEventsPage() {
         category: ""
     });
 
-    const [savedEvents, setSavedEvents] = useState([]);
-    const [savedOnly, setSavedOnly] = useState(false);
+    const [savedEvents, setSavedEvents] =
+        useState(readSavedEvents);
+
+    const [savedOnly, setSavedOnly] = useState(
+        () => new URLSearchParams(
+            window.location.search
+        ).get("saved") === "true"
+    );
+
     const [message, setMessage] = useState("");
+
+    useEffect(() => {
+        writeSavedEvents(savedEvents);
+    }, [savedEvents]);
 
     const filteredEvents = events.filter((event) => {
 
@@ -76,7 +52,9 @@ function DiscoverEventsPage() {
         ).toLowerCase();
 
         return (
-            searchText.includes(filters.keyword.toLowerCase()) &&
+            searchText.includes(
+                filters.keyword.toLowerCase()
+            ) &&
             (!filters.location ||
                 event.location === filters.location) &&
             (!filters.category ||
@@ -134,6 +112,8 @@ function DiscoverEventsPage() {
 
         <div className="eh-discover">
 
+            {/* Navigation Bar */}
+
             <header className="eh-header">
 
                 <a href="/discover" className="eh-brand">
@@ -146,8 +126,10 @@ function DiscoverEventsPage() {
 
                 </a>
 
-                <nav className="eh-navigation"
-                    aria-label="Attendee navigation">
+                <nav
+                    className="eh-navigation"
+                    aria-label="Attendee navigation"
+                >
 
                     <button
                         className={!savedOnly ? "eh-active" : ""}
@@ -204,6 +186,8 @@ function DiscoverEventsPage() {
 
             <main className="eh-container">
 
+                {/* Hero Section */}
+
                 <section className="eh-hero">
 
                     <div className="eh-hero-content">
@@ -231,6 +215,8 @@ function DiscoverEventsPage() {
                     />
 
                 </section>
+
+                {/* Search Panel */}
 
                 <form
                     className="eh-search-panel"
@@ -268,6 +254,7 @@ function DiscoverEventsPage() {
                                 setLocation(event.target.value)
                             }
                         >
+
                             <option value="">
                                 All locations
                             </option>
@@ -303,9 +290,11 @@ function DiscoverEventsPage() {
                             </option>
 
                             {categories.map((item) => (
+
                                 <option key={item} value={item}>
                                     {item}
                                 </option>
+
                             ))}
 
                         </select>
@@ -321,7 +310,10 @@ function DiscoverEventsPage() {
 
                 </form>
 
+                {/* Notification */}
+
                 {message && (
+
                     <div className="eh-message" role="status">
 
                         <span>{message}</span>
@@ -334,7 +326,10 @@ function DiscoverEventsPage() {
                         </button>
 
                     </div>
+
                 )}
+
+                {/* Upcoming Events */}
 
                 <section className="eh-events-section">
 
@@ -396,6 +391,8 @@ function DiscoverEventsPage() {
 
                     </div>
 
+                    {/* Event Cards */}
+
                     <div className="eh-events-grid">
 
                         {filteredEvents.map((event) => (
@@ -439,9 +436,11 @@ function DiscoverEventsPage() {
                                             toggleSavedEvent(event.id)
                                         }
                                     >
+
                                         {savedEvents.includes(event.id)
                                             ? "♥"
                                             : "♡"}
+
                                     </button>
 
                                 </div>
@@ -449,19 +448,31 @@ function DiscoverEventsPage() {
                                 <div className="eh-card-content">
 
                                     <span className="eh-event-category">
+
                                         {event.category}
+
                                     </span>
 
                                     <h3>{event.title}</h3>
 
                                     <p className="eh-event-info">
-                                        <span aria-hidden="true">▢</span>
+
+                                        <span aria-hidden="true">
+                                            ▢
+                                        </span>
+
                                         {event.date}
+
                                     </p>
 
                                     <p className="eh-event-info">
-                                        <span aria-hidden="true">⌖</span>
+
+                                        <span aria-hidden="true">
+                                            ⌖
+                                        </span>
+
                                         {event.venue}
+
                                     </p>
 
                                     <div className="eh-card-footer">
@@ -473,9 +484,8 @@ function DiscoverEventsPage() {
                                         <button
                                             className="eh-view-button"
                                             onClick={() =>
-                                                setMessage(
-                                                    event.title +
-                                                    " — Event Details page coming soon."
+                                                window.location.assign(
+                                                    `/events/${event.id}`
                                                 )
                                             }
                                         >
@@ -491,6 +501,8 @@ function DiscoverEventsPage() {
                         ))}
 
                     </div>
+
+                    {/* Empty State */}
 
                     {filteredEvents.length === 0 && (
 
@@ -516,6 +528,8 @@ function DiscoverEventsPage() {
                 </section>
 
             </main>
+
+            {/* Footer */}
 
             <footer className="eh-footer">
 

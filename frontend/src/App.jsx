@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from "react";
+
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
+import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
+
 import "./App.css";
 
 function App() {
@@ -47,8 +50,29 @@ function App() {
 
     }, []);
 
-    if (window.location.pathname === "/discover") {
+    const pathname = window.location.pathname;
+
+    if (
+        pathname === "/discover" ||
+        pathname === "/discover/"
+    ) {
+
         return <DiscoverEventsPage />;
+
+    }
+
+    const eventRoute = pathname.match(
+        /^\/events\/([^/]+)\/?$/
+    );
+
+    if (eventRoute) {
+
+        return (
+            <EventDetailsPage
+                eventId={eventRoute[1]}
+            />
+        );
+
     }
 
     return (
@@ -91,6 +115,7 @@ function App() {
         </main>
 
     );
+
 }
 
 export default App;
