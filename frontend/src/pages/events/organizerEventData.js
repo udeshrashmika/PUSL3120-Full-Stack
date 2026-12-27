@@ -101,3 +101,120 @@ export function createOrganizerEvent(formData) {
 
     return newEvent;
 }
+
+
+export function getOrganizerEvent(eventId) {
+
+    return readOrganizerEvents().find(
+        (event) => String(event.id) === String(eventId)
+    );
+}
+
+export function updateOrganizerEvent(eventId, formData) {
+
+    const records = readOrganizerEvents();
+
+    const existingEvent = records.find(
+        (event) => String(event.id) === String(eventId)
+    );
+
+    if (!existingEvent) {
+        throw new Error("Event not found.");
+    }
+
+    if (Number(formData.capacity) < existingEvent.sold) {
+        throw new Error(
+            "Capacity cannot be lower than the number of tickets sold."
+        );
+    }
+
+    const dateTime = new Date(
+        `${formData.date}T${formData.startTime}`
+    );
+
+    const formattedDate = dateTime.toLocaleDateString(
+        "en-GB",
+        {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+    const formattedTime = dateTime.toLocaleTimeString(
+        "en-US",
+        {
+            hour: "numeric",
+            minute: "2-digit"
+        }
+    );
+
+    const updatedEvent = {
+        ...existingEvent,
+
+        title: formData.title.trim(),
+
+        category: formData.category,
+
+        description: formData.description.trim(),
+
+        date: `${formattedDate} · ${formattedTime}`,
+
+        eventDate: formData.date,
+
+        startTime: formData.startTime,
+
+        venue: formData.venue,
+
+        location: formData.location,
+
+        startingPrice: Number(formData.startingPrice),
+
+        price: Number(formData.startingPrice) === 0
+            ? "Free entry"
+            : `LKR ${Number(formData.startingPrice).toLocaleString("en-LK")}`,
+
+        capacity: Number(formData.capacity),
+
+        status: formData.status
+    };
+
+    const updatedRecords = records.map((event) =>
+
+        String(event.id) === String(eventId)
+            ? updatedEvent
+            : event
+
+    );
+
+    saveOrganizerEvents(updatedRecords);
+
+    return updatedEvent;
+}
+
+export function deleteOrganizerEvent(eventId) {
+
+    const records = readOrganizerEvents();
+
+    const event = records.find(
+        (item) => String(item.id) === String(eventId)
+    );
+
+    if (!event) {
+        throw new Error("Event not found.");
+    }
+
+    if (event.sold > 0) {
+
+        throw new Error(
+            "Events with sold tickets cannot be deleted."
+        );
+    }
+
+    const updatedRecords = records.filter(
+        (item) => String(item.id) !== String(eventId)
+    );
+
+    saveOrganizerEvents(updatedRecords);
+}

@@ -1,0 +1,46 @@
+.eh-edit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+}
+
+
+.eh-discover .eh-delete-event-button {
+    min-height: 46px;
+    padding: 11px 20px;
+    margin-right: auto;
+    color: #c62828;
+    background: #ffffff;
+    border: 1px solid #efb4b4;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.eh-discover .eh-delete-event-button:hover {
+    color: #b71c1c;
+    background: #fff1f1;
+    border-color: #c62828;
+}
+
+
+@media (max-width: 600px) {
+
+    .eh-edit-actions {
+        flex-wrap: wrap;
+    }
+
+    .eh-edit-actions .eh-delete-event-button {
+        width: 100%;
+        flex-basis: 100%;
+        margin-right: 0;
+    }
+
+    .eh-edit-actions .eh-cancel-button,
+    .eh-edit-actions .eh-primary-button {
+        flex: 1;
+    }
+
+}

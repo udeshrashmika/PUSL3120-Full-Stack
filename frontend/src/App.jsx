@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
 
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
 import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
 import MyEventsPage from "./pages/events/MyEventsPage.jsx";
 import CreateEventPage from "./pages/events/CreateEventPage.jsx";
+import EditEventPage from "./pages/events/EditEventPage.jsx";
 
 import "./App.css";
 
@@ -54,7 +54,6 @@ function App() {
 
     const pathname = window.location.pathname;
 
-
     if (
         pathname === "/discover" ||
         pathname === "/discover/"
@@ -62,12 +61,29 @@ function App() {
         return <DiscoverEventsPage />;
     }
 
+
     if (
         pathname === "/organizer/events/create" ||
         pathname === "/organizer/events/create/"
     ) {
         return <CreateEventPage />;
     }
+
+
+    const editEventRoute = pathname.match(
+        /^\/organizer\/events\/([^/]+)\/edit\/?$/
+    );
+
+    if (editEventRoute) {
+
+        return (
+            <EditEventPage
+                eventId={editEventRoute[1]}
+            />
+        );
+
+    }
+
 
     if (
         pathname === "/organizer/events" ||

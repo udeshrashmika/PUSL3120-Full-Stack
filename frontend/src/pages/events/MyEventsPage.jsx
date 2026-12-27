@@ -79,12 +79,11 @@ function MyEventsPage() {
 
     function handleEditEvent(event) {
 
-        setMessage(
-            "Edit Event page for " +
-            event.title +
-            " will be implemented next."
-        );
-    }
+    window.location.assign(
+        `/organizer/events/${event.id}/edit`
+    );
+
+   }
 
     return (
 
