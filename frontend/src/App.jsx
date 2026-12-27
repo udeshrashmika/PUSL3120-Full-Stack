@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
 import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
 import MyEventsPage from "./pages/events/MyEventsPage.jsx";
+import CreateEventPage from "./pages/events/CreateEventPage.jsx";
 
 import "./App.css";
 
@@ -53,22 +54,26 @@ function App() {
 
     const pathname = window.location.pathname;
 
+
     if (
         pathname === "/discover" ||
         pathname === "/discover/"
     ) {
-
         return <DiscoverEventsPage />;
+    }
 
+    if (
+        pathname === "/organizer/events/create" ||
+        pathname === "/organizer/events/create/"
+    ) {
+        return <CreateEventPage />;
     }
 
     if (
         pathname === "/organizer/events" ||
         pathname === "/organizer/events/"
     ) {
-
         return <MyEventsPage />;
-
     }
 
     const eventRoute = pathname.match(
