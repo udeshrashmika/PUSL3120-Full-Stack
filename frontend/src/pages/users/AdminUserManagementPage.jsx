@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../auth/AuthLayout.css";
+import AdminEditUserDialog from "./AdminEditUserDialog.jsx";
 import "./AdminUserManagementPage.css";
 
 const demoUsers = [
@@ -56,6 +57,7 @@ function getInitials(name) {
 export default function AdminUserManagementPage() {
     const [users, setUsers] = useState(demoUsers);
     const [search, setSearch] = useState("");
+    const [selectedUser, setSelectedUser] = useState(null);
 
     const query = search.trim().toLowerCase();
 
@@ -64,6 +66,24 @@ export default function AdminUserManagementPage() {
             .toLowerCase()
             .includes(query)
     );
+
+    function saveUser(updatedUser) {
+        const duplicateEmail = users.some((user) =>
+            user.id !== updatedUser.id &&
+            user.email.toLowerCase() === updatedUser.email.toLowerCase()
+        );
+
+        if (duplicateEmail) {
+            return "This email address is already in use.";
+        }
+
+        setUsers((current) => current.map((user) =>
+            user.id === updatedUser.id ? updatedUser : user
+        ));
+
+        setSelectedUser(null);
+        return "";
+    }
 
     function toggleStatus(id) {
         setUsers((current) => current.map((user) =>
@@ -212,8 +232,10 @@ export default function AdminUserManagementPage() {
 
                                             <td>
                                                 <div className="admin-row-actions">
-                                                    <button type="button" disabled
-                                                        title="Edit dialog is pending">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setSelectedUser(user)}
+                                                    >
                                                         Edit
                                                     </button>
 
@@ -255,6 +277,14 @@ export default function AdminUserManagementPage() {
                     </section>
                 </main>
             </div>
+
+            {selectedUser && (
+                <AdminEditUserDialog
+                    user={selectedUser}
+                    onSave={saveUser}
+                    onClose={() => setSelectedUser(null)}
+                />
+            )}
         </div>
     );
 }
