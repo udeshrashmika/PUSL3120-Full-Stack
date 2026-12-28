@@ -136,3 +136,147 @@ export async function getTicketById(ticketId, canViewEvent) {
         data: ticket.toObject({ virtuals: true })
     };
 }
+
+export async function updateTicket(
+    ticketId,
+    input,
+    canManageEvent
+) {
+    const result = prepareTicketUpdate(ticketId, input);
+
+    if (!result.valid) {
+        return {
+            success: false,
+            errors: result.errors
+        };
+    }
+
+    const ticket = await Ticket.findOne({
+        _id: ticketId,
+        isActive: true
+    });
+
+    if (!ticket) {
+        return {
+            success: false,
+            error: "Ticket not found."
+        };
+    }
+
+    if (
+        typeof canManageEvent !== "function" ||
+        await canManageEvent(
+            ticket.eventId.toString()
+        ) !== true
+    ) {
+        return {
+            success: false,
+            error: "Event management access denied."
+        };
+    }
+
+    const filter = {
+        _id: ticketId,
+        eventId: ticket.eventId,
+        isActive: true
+    };
+
+    if (Object.hasOwn(result.value, "totalQuantity")) {
+        filter.soldQuantity = {
+            $lte: result.value.totalQuantity
+        };
+    }
+
+    const updatedTicket = await Ticket.findOneAndUpdate(
+        filter,
+        {
+            $set: result.value
+        },
+        {
+            returnDocument: "after",
+            runValidators: true
+        }
+    );
+
+    if (!updatedTicket) {
+        return {
+            success: false,
+            error: "Ticket is unavailable or capacity is below the sold quantity."
+        };
+    }
+
+    return {
+        success: true,
+        data: updatedTicket.toObject({
+            virtuals: true
+        })
+    };
+}
+
+export async function deleteTicket(
+    ticketId,
+    canManageEvent
+) {
+    if (!isValidTicketReference(ticketId)) {
+        return {
+            success: false,
+            errors: {
+                ticketId: "A valid ticket ID is required."
+            }
+        };
+    }
+
+    const ticket = await Ticket.findOne({
+        _id: ticketId,
+        isActive: true
+    });
+
+    if (!ticket) {
+        return {
+            success: false,
+            error: "Ticket not found."
+        };
+    }
+
+    if (
+        typeof canManageEvent !== "function" ||
+        await canManageEvent(
+            ticket.eventId.toString()
+        ) !== true
+    ) {
+        return {
+            success: false,
+            error: "Event management access denied."
+        };
+    }
+
+    const deletedTicket = await Ticket.findOneAndUpdate(
+        {
+            _id: ticketId,
+            eventId: ticket.eventId,
+            isActive: true,
+            soldQuantity: 0
+        },
+        {
+            $set: {
+                isActive: false
+            }
+        },
+        {
+            returnDocument: "after",
+            runValidators: true
+        }
+    );
+
+    if (!deletedTicket) {
+        return {
+            success: false,
+            error: "Ticket is unavailable or has existing sales."
+        };
+    }
+
+    return {
+        success: true,
+        message: "Ticket type removed successfully."
+    };
+}
