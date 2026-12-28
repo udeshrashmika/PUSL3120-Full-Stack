@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AdminLayout from "../admin/AdminLayout.jsx";
+import CategoryDialog from "./CategoryDialog.jsx";
 import "./AdminCategoriesPage.css";
 
 // Demo data until the Category API is connected.
@@ -16,6 +17,8 @@ export default function AdminCategoriesPage() {
     const [categories, setCategories] = useState(initialCategories);
     const [search, setSearch] = useState("");
     const [message, setMessage] = useState("");
+    // null = closed, {} = add, a category = edit
+    const [editing, setEditing] = useState(null);
 
     const term = search.trim().toLowerCase();
     const visible = categories.filter(({ name }) =>
@@ -33,6 +36,18 @@ export default function AdminCategoriesPage() {
         }
     }
 
+    function handleSave(values) {
+        if (editing.id) {
+            setCategories(categories.map((item) =>
+                item.id === editing.id ? { ...item, ...values } : item
+            ));
+        } else {
+            setCategories([...categories, { id: Date.now(), events: 0, ...values }]);
+        }
+        setMessage(`"${values.name}" saved (demo only).`);
+        setEditing(null);
+    }
+
     return (
         <AdminLayout active="Categories">
             <div className="category-heading">
@@ -40,7 +55,7 @@ export default function AdminCategoriesPage() {
                     <h1>Event categories</h1>
                     <p>Organize event discovery categories.</p>
                 </div>
-                <button type="button" className="category-add" disabled>
+                <button type="button" className="category-add" onClick={() => setEditing({})}>
                     + Add category
                 </button>
             </div>
@@ -73,7 +88,7 @@ export default function AdminCategoriesPage() {
                                     <td><strong>{category.name}</strong></td>
                                     <td>{category.events}</td>
                                     <td>
-                                        <button type="button" disabled>Edit</button>
+                                        <button type="button" onClick={() => setEditing(category)}>Edit</button>
                                         <button
                                             type="button"
                                             className="category-remove"
@@ -91,6 +106,15 @@ export default function AdminCategoriesPage() {
                     </table>
                 </div>
             </section>
+
+            {editing && (
+                <CategoryDialog
+                    category={editing.id ? editing : null}
+                    others={categories.filter(({ id }) => id !== editing.id)}
+                    onSave={handleSave}
+                    onClose={() => setEditing(null)}
+                />
+            )}
         </AdminLayout>
     );
 }
