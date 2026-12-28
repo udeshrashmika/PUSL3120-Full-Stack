@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import BookingConfirmationModal from "./BookingConfirmationModal.jsx";
+import { useState } from "react";
 import "./TicketBookingPage.css";
 
 function TicketBookingPage() {
@@ -6,6 +7,7 @@ function TicketBookingPage() {
     const ticketPrice = 2500;
     const totalAmount = Math.max(0, Number(quantity)) * ticketPrice;
     const [message, setMessage] = useState("");
+    const [showConfirmation, setShowConfirmation] = useState(false);
 
     function handleDemoBooking(event) {
         event.preventDefault();
@@ -16,7 +18,8 @@ function TicketBookingPage() {
             return;
         }
 
-        setMessage("Demo booking validated successfully.");
+        setMessage("");
+        setShowConfirmation(true);
     }
 
     return (
@@ -28,7 +31,7 @@ function TicketBookingPage() {
     </a>
     <nav className="eh-navigation" aria-label="Attendee navigation">
         <button onClick={() => window.location.assign("/discover")}>Discover</button>
-        <button disabled>My bookings</button>
+        <button onClick={() => window.location.assign("/my-bookings")}>My bookings</button>
         <button disabled>Saved events</button>
     </nav>
     <div className="eh-account">
@@ -74,6 +77,7 @@ function TicketBookingPage() {
 </aside>
 </form>
         </main>
+{showConfirmation && <BookingConfirmationModal onClose={() => setShowConfirmation(false)} />}
 <footer className="eh-footer">
     <strong>EventHub</strong>
     <span>Event management platform</span>
@@ -83,6 +87,8 @@ function TicketBookingPage() {
 }
 
 export default TicketBookingPage;
+
+
 
 
 

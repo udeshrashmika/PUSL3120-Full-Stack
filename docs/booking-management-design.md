@@ -34,7 +34,7 @@ Field names, status values and monetary representation require team agreement.
 | Page | Proposed Route |
 |---|---|
 | Ticket Booking | /booking |
-| Booking Confirmation | /booking-confirmation |
+| Booking Confirmation | Confirmation modal on /booking |
 | My Bookings | /my-bookings |
 | Organizer Bookings | /organizer/bookings |
 | Admin Bookings | /admin/bookings |
@@ -97,3 +97,4 @@ Private booking events require authenticated and authorized subscriptions.
 - Inventory consistency and concurrent booking tests.
 - WebSocket connection and event delivery tests.
 - Responsive UI and user acceptance tests.
+

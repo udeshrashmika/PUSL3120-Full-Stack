@@ -1,4 +1,5 @@
-﻿
+﻿import { MyBookingsPage, OrganizerBookingsPage, AdminBookingsPage } from "./pages/bookings/BookingOverviewPages.jsx";
+
 import { useEffect, useState } from "react";
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
 import TicketBookingPage from "./pages/bookings/TicketBookingPage.jsx";
@@ -50,6 +51,18 @@ function App() {
 
     if (window.location.pathname === "/booking") { return <TicketBookingPage />; }
 
+    if (window.location.pathname === "/my-bookings") {
+        return <MyBookingsPage />;
+    }
+
+    if (window.location.pathname === "/organizer/bookings") {
+        return <OrganizerBookingsPage />;
+    }
+
+    if (window.location.pathname === "/admin/bookings") {
+        return <AdminBookingsPage />;
+    }
+
     if (window.location.pathname === "/discover") {
         return <DiscoverEventsPage />;
     }
@@ -97,4 +110,5 @@ function App() {
 }
 
 export default App;
+
 
