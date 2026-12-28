@@ -5,7 +5,7 @@ import EventDetailsPage from "./pages/events/EventDetailsPage.jsx";
 import MyEventsPage from "./pages/events/MyEventsPage.jsx";
 import CreateEventPage from "./pages/events/CreateEventPage.jsx";
 import EditEventPage from "./pages/events/EditEventPage.jsx";
-
+import AdminCategoriesPage from "./pages/categories/AdminCategoriesPage.jsx";
 import "./App.css";
 
 function App() {
@@ -53,6 +53,9 @@ function App() {
     }, []);
 
     const pathname = window.location.pathname;
+        if (pathname === "/admin/categories" || pathname === "/admin/categories/") {
+        return <AdminCategoriesPage />;
+    }
 
     if (
         pathname === "/discover" ||
