@@ -4,7 +4,7 @@ import "./AdminLayout.css";
 const navigation = [
     { label: "Overview", href: "/admin" },
     { label: "Users" },
-    { label: "Events" },
+    { label: "Events", href: "/admin/events" },
     { label: "Categories", href: "/admin/categories" },
     { label: "Venues" },
     { label: "Bookings" },

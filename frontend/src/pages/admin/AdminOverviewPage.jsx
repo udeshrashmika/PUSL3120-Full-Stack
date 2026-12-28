@@ -1,4 +1,5 @@
 import AdminLayout from "./AdminLayout.jsx";
+import AdminEventTable from "./AdminEventTable.jsx";
 import "./AdminOverviewPage.css";
 
 // Demo data until GET /api/overview/admin is available.
@@ -56,6 +57,7 @@ export default function AdminOverviewPage() {
                     ))}
                 </section>
             </div>
+            <AdminEventTable />
         </AdminLayout>
     );
 }
