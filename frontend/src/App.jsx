@@ -1,6 +1,7 @@
-
+﻿
 import { useEffect, useState } from "react";
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
+import TicketBookingPage from "./pages/bookings/TicketBookingPage.jsx";
 import "./App.css";
 
 function App() {
@@ -46,6 +47,8 @@ function App() {
         return () => controller.abort();
 
     }, []);
+
+    if (window.location.pathname === "/booking") { return <TicketBookingPage />; }
 
     if (window.location.pathname === "/discover") {
         return <DiscoverEventsPage />;
@@ -94,3 +97,4 @@ function App() {
 }
 
 export default App;
+
