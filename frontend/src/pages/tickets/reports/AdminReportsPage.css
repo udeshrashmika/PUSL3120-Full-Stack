@@ -1,0 +1,20 @@
+.ar-preview { background:#f4f5fa; color:#191b33; min-height:100vh; line-height:1.5; text-align:left; }
+.ar-preview header { display:flex; flex-wrap:wrap; align-items:center; gap:16px; background:white; padding:17px 5%; border-bottom:1px solid #dedfea; }
+.ar-preview header strong { font-size:24px; letter-spacing:-1px; }
+.ar-preview header span { color:#5140dc; }
+.ar-preview main { width:min(1160px,92%); margin:auto; padding:28px 0; }
+.ar-preview :is(h1,h2,h3,p) { margin:0; }
+.ar-preview p, .ar-preview small { color:#575c73; }
+.ar-preview small { display:block; font-size:14px; }
+.ar-controls { display:flex; align-items:end; flex-wrap:wrap; gap:14px; margin:22px 0; }
+.ar-controls label:first-child { flex:1 1 260px; }
+.ar-preview .ar-controls :is(input,select,button) { padding:12px; height:46px; border-radius:9px; border:1px solid #c8cbda; font:inherit; background:white; color:inherit; min-width:0; }
+.ar-preview .ar-controls button { background:#5140dc; color:white; border:none; cursor:pointer; }
+.ar-panel { margin-top:20px; background:white; border-radius:14px; border:1px solid #e0e1ec; padding:20px; }
+.ar-panel article { display:grid; grid-template-columns:1fr 1fr .6fr; gap:26px; align-items:center; border-top:1px solid #e4e6ef; margin-top:18px; padding-top:18px; }
+.ar-panel progress { width:100%; display:block; margin-top:6px; accent-color:#5140dc; }
+@media(max-width:720px) {
+    .ar-panel article { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .ar-controls > *, .ar-preview .ar-controls select { width:100%; }
+    .ar-panel { padding:14px; }
+}
