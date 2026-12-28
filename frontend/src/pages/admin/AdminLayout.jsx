@@ -2,7 +2,7 @@ import "../auth/AuthLayout.css";
 import "./AdminLayout.css";
 
 const navigation = [
-    { label: "Overview" },
+    { label: "Overview", href: "/admin" },
     { label: "Users" },
     { label: "Events" },
     { label: "Categories", href: "/admin/categories" },
