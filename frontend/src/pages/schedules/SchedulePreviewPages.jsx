@@ -275,4 +275,60 @@ export function OrganizerSchedulesPage() {
     );
 }
 
+function SettingsPage({ role }) {
+    const [message, setMessage] = useState("");
+
+    return (
+        <Workspace role={role} active={role === "Admin" ? "Settings" : "Account settings"}>
+            <div className="ks-heading">
+                <div>
+                    <h1>Account settings</h1>
+                    <p>Manage your workspace preferences.</p>
+                </div>
+            </div>
+            <section className="ks-panel">
+                <h2>Workspace information</h2>
+
+                <form onSubmit={(event) => {
+                    event.preventDefault();
+                    setMessage("Preferences saved for this UI preview.");
+                }}>
+                    <div className="ks-form-grid">
+                        <label>
+                            Display name
+                            <input required defaultValue={`Demo ${role}`} />
+                        </label>
+                        <label>
+                            Email address
+                            <input type="email" required defaultValue={`${role.toLowerCase()}@example.test`} />
+                        </label>
+                    </div>
+                    <label>
+                        Time zone
+                        <select defaultValue="Asia/Colombo">
+                            <option>Asia/Colombo</option>
+                            <option>UTC</option>
+                        </select>
+                    </label>
+
+                    <div className="ks-modal-actions">
+                        <button className="ks-primary" type="submit">Save preferences</button>
+                    </div>
+                    {message && <p role="status">{message}</p>}
+                </form>
+            </section>
+
+            <section className="ks-panel">
+                <h2>Session</h2>
+                <p>Switch to the attendee experience at any time.</p>
+                <a className="ks-button" href="/">Return to attendee site</a>
+            </section>
+        </Workspace>
+    );
+}
+
+export function OrganizerAccountSettingsPage() {
+    return <SettingsPage role="Organizer" />;
+}
+
 
