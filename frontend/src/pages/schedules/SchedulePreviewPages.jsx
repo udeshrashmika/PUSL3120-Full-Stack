@@ -331,4 +331,6 @@ export function OrganizerAccountSettingsPage() {
     return <SettingsPage role="Organizer" />;
 }
 
-
+export function AdminSettingsPage() {
+    return <SettingsPage role="Admin" />;
+}

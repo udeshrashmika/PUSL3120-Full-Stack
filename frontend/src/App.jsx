@@ -1,4 +1,4 @@
-﻿import { OrganizerOverviewPage, OrganizerSchedulesPage, OrganizerAccountSettingsPage } from "./pages/schedules/SchedulePreviewPages.jsx";
+﻿import { OrganizerOverviewPage, OrganizerSchedulesPage, OrganizerAccountSettingsPage, AdminSettingsPage } from "./pages/schedules/SchedulePreviewPages.jsx";
 
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -52,6 +52,9 @@ function App() {
         return <OrganizerAccountSettingsPage />;
     }
 
+    if (schedulePreviewPath === "/admin/settings") {
+        return <AdminSettingsPage />;
+    }
 
     return (
         <main className="app">
@@ -88,5 +91,4 @@ function App() {
 }
 
 export default App;
-
 
