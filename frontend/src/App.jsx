@@ -1,4 +1,4 @@
-﻿import { OrganizerOverviewPage } from "./pages/schedules/SchedulePreviewPages.jsx";
+﻿import { OrganizerOverviewPage, OrganizerSchedulesPage } from "./pages/schedules/SchedulePreviewPages.jsx";
 
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -44,6 +44,9 @@ function App() {
         return <OrganizerOverviewPage />;
     }
 
+    if (schedulePreviewPath === "/organizer/schedules") {
+        return <OrganizerSchedulesPage />;
+    }
 
 
 

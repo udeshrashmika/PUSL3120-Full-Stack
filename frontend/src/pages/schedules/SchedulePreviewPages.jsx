@@ -1,4 +1,4 @@
-﻿
+﻿import { useState } from "react";
 import "./SchedulePreviewPages.css";
 
 const events = [
@@ -6,6 +6,18 @@ const events = [
     { title: "Future Forward 2027", category: "Technology", date: "Sat, 30 Jan 2027", sold: 124, capacity: 300 },
     { title: "Colombo Street Food Fest", category: "Food & Culture", date: "Sat, 6 Feb 2027", sold: 342, capacity: 800 }
 ];
+
+const schedules = [
+    { id: 1, event: "Sunset Sessions", activity: "Doors open", time: "17:00" },
+    { id: 2, event: "Sunset Sessions", activity: "Live performances", time: "18:00" },
+    { id: 3, event: "Future Forward 2027", activity: "Opening keynote", time: "09:00" },
+    { id: 4, event: "Colombo Street Food Fest", activity: "Festival opens", time: "11:00" }
+];
+
+function formatTime(time) {
+    const [hour, minute] = time.split(":").map(Number);
+    return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
+}
 
 function Workspace({ role = "Organizer", active, children }) {
     const menu = role === "Admin"
@@ -149,6 +161,63 @@ export function OrganizerOverviewPage() {
                     </table>
                 </div>
             </section>
+        </Workspace>
+    );
+}
+
+export function OrganizerSchedulesPage() {
+    const records = schedules;
+    const [search, setSearch] = useState("");
+
+    const filtered = records.filter((record) =>
+        `${record.event} ${record.activity}`.toLowerCase().includes(search.toLowerCase())
+    );
+
+
+    return (
+        <Workspace active="Schedules">
+            <div className="ks-heading">
+                <div>
+                    <h1>Schedules</h1>
+                    <p>Manage the agenda for each event.</p>
+                </div>
+                <button className="ks-primary" disabled>+ Add schedule</button>
+            </div>
+
+            <section className="ks-panel">
+                <h2>Schedules</h2>
+                <p>Agenda items and activity times.</p>
+
+                <div className="ks-search">
+                    <input placeholder="Search schedules" aria-label="Search schedules"
+                        value={search} onChange={(event) => setSearch(event.target.value)} />
+                    <span>{filtered.length} records</span>
+                </div>
+
+                <div className="ks-table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event</th><th>Activity</th><th>Time</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {filtered.map((record) => (
+                                <tr key={record.id}>
+                                    <td>{record.event}</td>
+                                    <td>{record.activity}</td>
+                                    <td>{formatTime(record.time)}</td>
+                                    <td>
+                                        <button className="ks-button" disabled>Edit</button>
+                                        <button className="ks-button" disabled>Remove</button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
         </Workspace>
     );
 }
