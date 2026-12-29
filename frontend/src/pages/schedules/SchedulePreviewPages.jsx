@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import "./SchedulePreviewPages.css";
 
 const events = [
@@ -165,14 +165,64 @@ export function OrganizerOverviewPage() {
     );
 }
 
+function ScheduleModal({ item, onClose, onSave }) {
+    const dialog = useRef(null);
+    const [draft, setDraft] = useState(item);
+
+    useEffect(() => {
+        if (!dialog.current.open) dialog.current.showModal();
+    }, []);
+
+    function update(field, value) {
+        setDraft((previous) => ({ ...previous, [field]: value }));
+    }
+
+    return (
+        <dialog ref={dialog} className="ks-modal" onClose={onClose} aria-labelledby="schedule-modal-title">
+            <h2 id="schedule-modal-title">{item.id ? "Edit schedule item" : "Add schedule"}</h2>
+            <form onSubmit={(event) => {
+                event.preventDefault();
+                onSave(draft);
+            }}>
+                <label>
+                    Event
+                    <select value={draft.event} onChange={(event) => update("event", event.target.value)}>
+                        {events.map((event) => <option key={event.title}>{event.title}</option>)}
+                    </select>
+                </label>
+                <label>
+                    Activity name
+                    <input required value={draft.activity} onChange={(event) => update("activity", event.target.value)} />
+                </label>
+                <label>
+                    Time
+                    <input type="time" required value={draft.time} onChange={(event) => update("time", event.target.value)} />
+                </label>
+                <div className="ks-modal-actions">
+                    <button className="ks-button" type="button" onClick={() => dialog.current.close()}>Cancel</button>
+                    <button className="ks-primary" type="submit">Save</button>
+                </div>
+            </form>
+        </dialog>
+    );
+}
+
 export function OrganizerSchedulesPage() {
-    const records = schedules;
+    const [records, setRecords] = useState(schedules);
     const [search, setSearch] = useState("");
+    const [editing, setEditing] = useState(null);
 
     const filtered = records.filter((record) =>
         `${record.event} ${record.activity}`.toLowerCase().includes(search.toLowerCase())
     );
 
+    function save(item) {
+        setRecords((previous) => item.id
+            ? previous.map((record) => record.id === item.id ? item : record)
+            : [...previous, { ...item, id: Date.now() }]
+        );
+        setEditing(null);
+    }
 
     return (
         <Workspace active="Schedules">
@@ -181,7 +231,9 @@ export function OrganizerSchedulesPage() {
                     <h1>Schedules</h1>
                     <p>Manage the agenda for each event.</p>
                 </div>
-                <button className="ks-primary" disabled>+ Add schedule</button>
+                <button className="ks-primary" onClick={() =>
+                    setEditing({ event: events[0].title, activity: "", time: "09:00" })
+                }>+ Add schedule</button>
             </div>
 
             <section className="ks-panel">
@@ -208,7 +260,7 @@ export function OrganizerSchedulesPage() {
                                     <td>{record.activity}</td>
                                     <td>{formatTime(record.time)}</td>
                                     <td>
-                                        <button className="ks-button" disabled>Edit</button>
+                                        <button className="ks-button" onClick={() => setEditing(record)}>Edit</button>
                                         <button className="ks-button" disabled>Remove</button>
                                     </td>
                                 </tr>
@@ -218,6 +270,7 @@ export function OrganizerSchedulesPage() {
                 </div>
             </section>
 
+            {editing && <ScheduleModal item={editing} onClose={() => setEditing(null)} onSave={save} />}
         </Workspace>
     );
 }
