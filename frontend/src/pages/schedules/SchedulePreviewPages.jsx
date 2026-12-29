@@ -1,0 +1,156 @@
+﻿
+import "./SchedulePreviewPages.css";
+
+const events = [
+    { title: "Sunset Sessions", category: "Music", date: "Sat, 23 Jan 2027", sold: 186, capacity: 500 },
+    { title: "Future Forward 2027", category: "Technology", date: "Sat, 30 Jan 2027", sold: 124, capacity: 300 },
+    { title: "Colombo Street Food Fest", category: "Food & Culture", date: "Sat, 6 Feb 2027", sold: 342, capacity: 800 }
+];
+
+function Workspace({ role = "Organizer", active, children }) {
+    const menu = role === "Admin"
+        ? ["Overview", "Users", "Events", "Categories", "Venues", "Bookings", "Reports", "Settings"]
+        : ["Overview", "My events", "Ticket types", "Venues", "Schedules", "Bookings", "Reports", "Account settings"];
+
+    const routes = role === "Admin"
+        ? { Settings: "/admin/settings" }
+        : {
+            Overview: "/organizer/overview",
+            Schedules: "/organizer/schedules",
+            "Account settings": "/organizer/account-settings"
+        };
+
+    return (
+        <div className="ks-shell">
+            <header className="ks-header">
+                <a className="ks-brand" href="/">
+                    <span className="ks-logo">EH</span>
+                    Event<span>Hub</span>
+                </a>
+                <strong>{role} workspace</strong>
+                <span className="ks-role">{role}</span>
+            </header>
+
+            <div className="ks-layout">
+                <aside className="ks-sidebar">
+                    <h3>{role} workspace</h3>
+                    <nav aria-label={`${role} navigation`}>
+                        {menu.map((item) => routes[item] ? (
+                            <a key={item} href={routes[item]}
+                                className={active === item ? "ks-active" : ""}
+                                aria-current={active === item ? "page" : undefined}>
+                                {item}
+                            </a>
+                        ) : (
+                            <span key={item}>{item}</span>
+                        ))}
+                    </nav>
+                    <a href="/">Attendee site</a>
+                    <p>Fictional data - UI preview</p>
+                </aside>
+
+                <main className="ks-main">
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+}
+
+export function OrganizerOverviewPage() {
+    const stats = [
+        ["My events", "3", "3 published"],
+        ["Tickets sold", "652", "Across all events"],
+        ["Revenue", "LKR 808,200", "Illustrative ticket revenue"],
+        ["Total capacity", "1,600", "Available event places"]
+    ];
+
+    return (
+        <Workspace active="Overview">
+            <div className="ks-heading">
+                <div>
+                    <h1>Organizer overview</h1>
+                    <p>Manage your events and track their performance.</p>
+                </div>
+                <button className="ks-primary" disabled>+ Create event</button>
+            </div>
+
+            <div className="ks-stats">
+                {stats.map(([label, value, detail]) => (
+                    <article className="ks-panel" key={label}>
+                        <p>{label}</p>
+                        <h2>{value}</h2>
+                        <small>{detail}</small>
+                    </article>
+                ))}
+            </div>
+
+            <div className="ks-overview-grid">
+                <section className="ks-panel">
+                    <h2>Booking activity</h2>
+                    <p>Illustrative reservations by week</p>
+                    <div className="ks-chart">
+                        {[42, 75, 63, 102, 123, 149].map((value, index) => (
+                            <div className="ks-chart-column" key={index}>
+                                <div className="ks-chart-track">
+                                    <span>{value}</span>
+                                    <div className="ks-bar" style={{ height: `${value / 1.49}%` }} />
+                                </div>
+                                <small>W{index + 1}</small>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="ks-panel">
+                    <h2>Upcoming events</h2>
+                    {events.map((event) => (
+                        <div className="ks-upcoming" key={event.title}>
+                            <div>
+                                <strong>{event.title}</strong>
+                                <p>{event.date}</p>
+                            </div>
+                            <span className="ks-badge">Published</span>
+                        </div>
+                    ))}
+                    <button className="ks-button" disabled>View events</button>
+                </section>
+            </div>
+
+            <section className="ks-panel">
+                <h2>Events</h2>
+                <p>Track event information and publication status.</p>
+
+                <div className="ks-table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Tickets</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {events.map((event) => (
+                                <tr key={event.title}>
+                                    <td><strong>{event.title}</strong><br /><small>{event.category}</small></td>
+                                    <td>{event.date}</td>
+                                    <td>{event.sold} / {event.capacity}</td>
+                                    <td><span className="ks-badge">Published</span></td>
+                                    <td>
+                                        <button className="ks-button" disabled>Edit</button>
+                                        <button className="ks-button" disabled>Unpublish</button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </Workspace>
+    );
+}
+
+

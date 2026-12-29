@@ -1,3 +1,4 @@
+﻿import { OrganizerOverviewPage } from "./pages/schedules/SchedulePreviewPages.jsx";
 
 import { useEffect, useState } from "react";
 import "./App.css";
@@ -37,6 +38,15 @@ function App() {
         return () => controller.abort();
     }, []);
 
+    const schedulePreviewPath = window.location.pathname.replace(/\/+$/, "");
+
+    if (schedulePreviewPath === "/organizer/overview") {
+        return <OrganizerOverviewPage />;
+    }
+
+
+
+
     return (
         <main className="app">
             <section className="welcome">
@@ -72,3 +82,5 @@ function App() {
 }
 
 export default App;
+
+
