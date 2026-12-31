@@ -1,5 +1,6 @@
 import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage.jsx";
 import PasswordSecurityPage from "./pages/auth/PasswordSecurityPage.jsx";
+import OrganizerVenuesPage from "./pages/venues/OrganizerVenuesPage.jsx";
 
 import { useEffect, useState } from "react";
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
@@ -52,6 +53,14 @@ function App() {
     if (window.location.pathname === "/forgot-password") { return <ForgotPasswordPage />; }
 
     if (window.location.pathname === "/account/security") { return <PasswordSecurityPage />; }
+
+    if (window.location.pathname === "/organizer/venues/edit") {
+        return <OrganizerVenuesPage previewEdit />;
+    }
+
+    if (window.location.pathname === "/organizer/venues") {
+        return <OrganizerVenuesPage />;
+    }
 
     if (window.location.pathname === "/discover") {
         return <DiscoverEventsPage />;
