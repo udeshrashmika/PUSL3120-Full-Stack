@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+
 import heroImage from "../../assets/events/discover-hero.png";
 
 import {
@@ -37,11 +37,10 @@ function DiscoverEventsPage() {
         ).get("saved") === "true"
     );
 
-    const [message, setMessage] = useState("");
-
     useEffect(() => {
         writeSavedEvents(savedEvents);
     }, [savedEvents]);
+
 
     const filteredEvents = events.filter((event) => {
 
@@ -62,7 +61,9 @@ function DiscoverEventsPage() {
             (!savedOnly ||
                 savedEvents.includes(event.id))
         );
+
     });
+
 
     function handleSearch(event) {
 
@@ -73,7 +74,9 @@ function DiscoverEventsPage() {
             location,
             category
         });
+
     }
+
 
     function handleCategory(selectedCategory) {
 
@@ -83,7 +86,9 @@ function DiscoverEventsPage() {
             ...previous,
             category: selectedCategory
         }));
+
     }
+
 
     function toggleSavedEvent(eventId) {
 
@@ -92,7 +97,9 @@ function DiscoverEventsPage() {
                 ? previous.filter((id) => id !== eventId)
                 : [...previous, eventId]
         );
+
     }
+
 
     function resetFilters() {
 
@@ -106,13 +113,13 @@ function DiscoverEventsPage() {
             location: "",
             category: ""
         });
+
     }
+
 
     return (
 
         <div className="eh-discover">
-
-            {/* Navigation Bar */}
 
             <header className="eh-header">
 
@@ -133,19 +140,16 @@ function DiscoverEventsPage() {
 
                     <button
                         className={!savedOnly ? "eh-active" : ""}
-                        onClick={() => {
-                            setSavedOnly(false);
-                            setMessage("");
-                        }}
+                        onClick={() =>
+                            window.location.assign("/discover")
+                        }
                     >
                         Discover
                     </button>
 
                     <button
                         onClick={() =>
-                            setMessage(
-                                "My Bookings will be connected later."
-                            )
+                            window.location.assign("/my-bookings")
                         }
                     >
                         My bookings
@@ -153,10 +157,9 @@ function DiscoverEventsPage() {
 
                     <button
                         className={savedOnly ? "eh-active" : ""}
-                        onClick={() => {
-                            setSavedOnly(true);
-                            setMessage("");
-                        }}
+                        onClick={() =>
+                            window.location.assign("/saved-events")
+                        }
                     >
                         Saved events
                     </button>
@@ -172,9 +175,7 @@ function DiscoverEventsPage() {
                     <button
                         className="eh-primary-button"
                         onClick={() =>
-                            setMessage(
-                                "Sign In will be connected later."
-                            )
+                            window.location.assign("/sign-in")
                         }
                     >
                         Sign in
@@ -184,9 +185,8 @@ function DiscoverEventsPage() {
 
             </header>
 
-            <main className="eh-container">
 
-                {/* Hero Section */}
+            <main className="eh-container">
 
                 <section className="eh-hero">
 
@@ -215,8 +215,6 @@ function DiscoverEventsPage() {
                     />
 
                 </section>
-
-                {/* Search Panel */}
 
                 <form
                     className="eh-search-panel"
@@ -310,27 +308,6 @@ function DiscoverEventsPage() {
 
                 </form>
 
-                {/* Notification */}
-
-                {message && (
-
-                    <div className="eh-message" role="status">
-
-                        <span>{message}</span>
-
-                        <button
-                            onClick={() => setMessage("")}
-                            aria-label="Close message"
-                        >
-                            ×
-                        </button>
-
-                    </div>
-
-                )}
-
-                {/* Upcoming Events */}
-
                 <section className="eh-events-section">
 
                     <h2>
@@ -390,8 +367,6 @@ function DiscoverEventsPage() {
                         </span>
 
                     </div>
-
-                    {/* Event Cards */}
 
                     <div className="eh-events-grid">
 
@@ -502,7 +477,6 @@ function DiscoverEventsPage() {
 
                     </div>
 
-                    {/* Empty State */}
 
                     {filteredEvents.length === 0 && (
 
@@ -529,8 +503,6 @@ function DiscoverEventsPage() {
 
             </main>
 
-            {/* Footer */}
-
             <footer className="eh-footer">
 
                 <strong>EventHub</strong>
@@ -544,6 +516,7 @@ function DiscoverEventsPage() {
         </div>
 
     );
+
 }
 
 export default DiscoverEventsPage;

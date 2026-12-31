@@ -272,3 +272,27 @@
         display: none;
     }
 }
+
+/* Connected Admin Sidebar Navigation */
+
+.admin-users-sidebar .admin-user-nav-link {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.admin-users-sidebar .admin-user-nav-link span {
+    display: block;
+    cursor: pointer;
+}
+
+.admin-users-sidebar .admin-user-nav-link:hover {
+    background-color: #f3f1ff;
+}
+
+.admin-users-sidebar .admin-user-nav-link:focus-visible {
+    outline: 2px solid #5140db;
+    outline-offset: 2px;
+}

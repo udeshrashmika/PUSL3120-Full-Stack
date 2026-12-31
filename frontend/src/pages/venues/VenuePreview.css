@@ -1,0 +1,389 @@
+﻿.vp-muted {
+    color: #686b80;
+}
+
+.vp-between,
+.vp-heading,
+.vp-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.vp-heading {
+    margin-bottom: 24px;
+}
+
+.vp-heading h1,
+.vp-profile-container h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    color: #17182c;
+}
+
+.vp-heading p {
+    margin: 0;
+}
+
+.vp-card {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #dfe1ec;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.vp-card h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.vp-card > p {
+    margin: 0 0 24px;
+}
+
+.vp-workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    flex: 1;
+}
+
+.vp-sidebar {
+    background: white;
+    border-right: 1px solid #dfe1ec;
+    padding: 24px 18px;
+}
+
+.vp-sidebar h3 {
+    margin: 0 0 24px;
+    font-size: 17px;
+}
+
+.vp-sidebar nav,
+.vp-profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vp-sidebar button,
+.vp-profile-nav button {
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    padding: 13px;
+    width: 100%;
+    color: #505365;
+}
+
+.vp-sidebar button:hover,
+.vp-profile-nav button:hover {
+    background: #f4f5fa;
+}
+
+.vp-sidebar .vp-active,
+.vp-profile-nav .vp-active {
+    background: #ece8ff;
+    color: #5140dc;
+    font-weight: 600;
+}
+
+.vp-sidebar small {
+    display: block;
+    margin-top: 24px;
+    color: #686b80;
+}
+
+.vp-workspace-main {
+    padding: 32px;
+    min-width: 0;
+}
+
+.vp-search {
+    margin-bottom: 24px;
+}
+
+.vp-search input {
+    width: min(380px, 100%);
+}
+
+.vp-search input,
+.vp-form input,
+.vp-form select {
+    border: 1px solid #d8daea;
+    border-radius: 8px;
+    background: white;
+    padding: 12px;
+    min-height: 44px;
+    color: #17182c;
+}
+
+.vp-search span {
+    white-space: nowrap;
+}
+
+.vp-table-scroll {
+    overflow-x: auto;
+}
+
+.vp-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.vp-table th,
+.vp-table td {
+    text-align: left;
+    padding: 16px 12px;
+    border-bottom: 1px solid #e4e5ec;
+}
+
+.vp-table th {
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #686b80;
+}
+
+.vp-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.vp-available {
+    color: #16734e;
+    background: #dcfce7;
+}
+
+.vp-unavailable {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.vp-outline {
+    padding: 9px 15px;
+    border: 1px solid #d8daea;
+    border-radius: 7px;
+    background: white;
+    color: #36384a;
+}
+
+.vp-outline:hover {
+    border-color: #5140dc;
+    color: #5140dc;
+}
+
+.vp-modal {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 24px;
+    border: none;
+    border-radius: 14px;
+    color: #17182c;
+}
+
+.vp-modal::backdrop {
+    background: rgba(23, 24, 44, 0.48);
+}
+
+.vp-modal h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.vp-close {
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    color: #686b80;
+}
+
+.vp-form {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.vp-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.vp-form input,
+.vp-form select {
+    width: 100%;
+    font-weight: 400;
+}
+
+.vp-form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.vp-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.vp-message {
+    background: #ece8ff;
+    color: #4030bf;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.vp-profile-container {
+    width: min(1380px, calc(100% - 64px));
+    margin: 32px auto;
+    flex: 1;
+}
+
+.vp-profile-grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+.vp-reset-container {
+    width: min(1100px, calc(100% - 48px));
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.vp-reset-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    width: 100%;
+    min-height: 490px;
+    background: white;
+    border: 1px solid #dfe1ec;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.vp-reset-banner {
+    display: flex;
+    align-items: flex-end;
+    padding: 36px;
+    color: white;
+    background:
+        linear-gradient(180deg, rgba(28,24,51,.35), rgba(28,24,51,.95)),
+        url("../../assets/events/discover-hero.png") center / cover;
+}
+
+.vp-reset-banner h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+}
+
+.vp-reset-banner p {
+    color: #e1dcef;
+}
+
+.vp-reset-form {
+    padding: 40px;
+    align-self: center;
+}
+
+.vp-reset-form h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.vp-reset-form > p {
+    color: #686b80;
+}
+
+.vp-reset-form .vp-between {
+    margin-top: 24px;
+}
+
+.vp-text-button {
+    color: #5140dc;
+    background: none;
+    border: 0;
+    font-weight: 600;
+}
+
+.vp-note {
+    font-size: 13px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f4f5fa;
+    margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+    .vp-workspace {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .vp-workspace-main {
+        padding: 20px;
+    }
+
+    .vp-profile-grid {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .vp-workspace,
+    .vp-profile-grid,
+    .vp-form-columns,
+    .vp-reset-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .vp-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #dfe1ec;
+    }
+
+    .vp-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .vp-sidebar button {
+        width: auto;
+    }
+
+    .vp-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .vp-profile-container {
+        width: calc(100% - 32px);
+    }
+
+    .vp-reset-banner {
+        min-height: 230px;
+        padding: 24px;
+    }
+
+    .vp-reset-form {
+        padding: 24px;
+    }
+
+    .vp-card {
+        padding: 18px;
+    }
+}

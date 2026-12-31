@@ -1,0 +1,16 @@
+.saved-main { flex: 1; padding: 30px; }
+.saved-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.saved-heading h1 { margin: 0 0 8px; }
+.saved-heading p { margin: 0; color: var(--auth-muted); }
+.saved-explore { padding: 12px 24px; border-radius: 9px; background: var(--auth-primary); color: #ffffff; font-weight: 600; text-decoration: none; }
+.saved-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.saved-card { position: relative; overflow: hidden; background: #ffffff; border: 1px solid var(--auth-border); border-radius: 12px; }
+.saved-card img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.saved-heart { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #ffffff; color: var(--auth-primary); font-size: 18px; cursor: pointer; }
+.saved-body { padding: 14px; }
+.saved-body > span { color: var(--auth-primary); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.saved-body h2 { margin: 6px 0; font-size: 19px; }
+.saved-body p { margin: 0 0 6px; color: var(--auth-muted); font-size: 14px; }
+.saved-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--auth-border); }
+.saved-footer a { padding: 8px 16px; border: 1px solid var(--auth-border); border-radius: 8px; color: var(--auth-text); font-size: 13px; text-decoration: none; }
+.auth-navigation a[aria-current="page"] { color: var(--auth-primary); font-weight: 600; border-bottom: 2px solid var(--auth-primary); }

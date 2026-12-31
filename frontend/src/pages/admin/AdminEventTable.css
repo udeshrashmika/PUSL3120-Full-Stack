@@ -1,0 +1,12 @@
+.admin-events { margin-top: 16px; background: #ffffff; border: 1px solid var(--auth-border); border-radius: 12px; overflow: hidden; }
+.admin-events-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; }
+.admin-events-toolbar h2 { width: 100%; margin: 0; font-size: 20px; }
+.admin-events-toolbar input { width: 100%; max-width: 320px; padding: 11px; border: 1px solid var(--auth-border); border-radius: 8px; }
+.admin-events-toolbar p { width: 100%; margin: 0; color: var(--auth-muted); }
+.admin-events-scroll { overflow-x: auto; }
+.admin-events table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
+.admin-events th, .admin-events td { padding: 12px 16px; border-bottom: 1px solid var(--auth-border); }
+.admin-events th { background: #f8f8fc; color: var(--auth-muted); font-size: 12px; text-transform: uppercase; }
+.admin-events small { display: block; color: var(--auth-muted); }
+.admin-events td a, .admin-events td button { display: inline-block; margin-right: 6px; padding: 7px 10px; border: 1px solid var(--auth-border); border-radius: 7px; background: #ffffff; color: var(--auth-text); font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; }
+.admin-create { display: inline-block; padding: 12px 24px; border-radius: 9px; background: var(--auth-primary); color: #ffffff; font-weight: 600; text-decoration: none; }

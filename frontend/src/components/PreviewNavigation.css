@@ -1,0 +1,71 @@
+.eh-preview-navigation {
+    width: 100%;
+    background: #18152b;
+    color: #ffffff;
+    font-family: inherit;
+    position: relative;
+    z-index: 100;
+}
+
+.eh-preview-rolebar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px;
+}
+
+.eh-preview-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-right: 12px;
+}
+
+.eh-preview-navigation a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.eh-preview-rolebar a {
+    padding: 8px 20px;
+    border: 1px solid #57536c;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.eh-preview-rolebar a:hover,
+.eh-preview-rolebar a.selected {
+    background: #5140d9;
+    border-color: #5140d9;
+}
+
+.eh-preview-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #252137;
+}
+
+.eh-preview-links a {
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.eh-preview-links a:hover,
+.eh-preview-links a.active {
+    background: #5140d9;
+}
+
+@media (max-width: 768px) {
+
+    .eh-preview-rolebar,
+    .eh-preview-links {
+        justify-content: flex-start;
+    }
+
+}

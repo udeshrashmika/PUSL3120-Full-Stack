@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+
 import {
     events,
     readSavedEvents,
@@ -26,6 +26,7 @@ function EventDetailsPage({ eventId }) {
 
     const isSaved = savedEvents.includes(event?.id);
 
+
     function handleSaveEvent() {
 
         if (!event) return;
@@ -35,20 +36,32 @@ function EventDetailsPage({ eventId }) {
                 ? previous.filter((id) => id !== event.id)
                 : [...previous, event.id]
         );
+
     }
+
 
     function handleBooking() {
 
+        if (!event) return;
+
+        if (String(event.id) === "1") {
+
+            window.location.assign("/booking");
+
+            return;
+
+        }
+
         setMessage(
-            "Ticket booking will be available when the Booking Management module is connected."
+            "The booking preview is currently available for Sunset Sessions."
         );
+
     }
+
 
     return (
 
         <div className="eh-discover eh-details-page">
-
-            {/* Navigation Bar */}
 
             <header className="eh-header">
 
@@ -76,9 +89,7 @@ function EventDetailsPage({ eventId }) {
 
                     <button
                         onClick={() =>
-                            setMessage(
-                                "My Bookings will be connected later."
-                            )
+                            window.location.assign("/my-bookings")
                         }
                     >
                         My bookings
@@ -86,9 +97,7 @@ function EventDetailsPage({ eventId }) {
 
                     <button
                         onClick={() =>
-                            window.location.assign(
-                                "/discover?saved=true"
-                            )
+                            window.location.assign("/saved-events")
                         }
                     >
                         Saved events
@@ -105,9 +114,7 @@ function EventDetailsPage({ eventId }) {
                     <button
                         className="eh-primary-button"
                         onClick={() =>
-                            setMessage(
-                                "Sign In will be connected later."
-                            )
+                            window.location.assign("/sign-in")
                         }
                     >
                         Sign in
@@ -166,8 +173,6 @@ function EventDetailsPage({ eventId }) {
 
                     <div className="eh-details-grid">
 
-                        {/* Event Information */}
-
                         <section className="eh-event-main">
 
                             <img
@@ -208,8 +213,6 @@ function EventDetailsPage({ eventId }) {
 
                             </div>
 
-                            {/* About Section */}
-
                             <section className="eh-about-section">
 
                                 <h2>About this event</h2>
@@ -217,8 +220,6 @@ function EventDetailsPage({ eventId }) {
                                 <p>{event.description}</p>
 
                             </section>
-
-                            {/* Event Schedule */}
 
                             <section className="eh-schedule-section">
 
@@ -252,8 +253,6 @@ function EventDetailsPage({ eventId }) {
                             </section>
 
                         </section>
-
-                        {/* Tickets Section */}
 
                         <aside className="eh-ticket-panel">
 
@@ -332,6 +331,7 @@ function EventDetailsPage({ eventId }) {
         </div>
 
     );
+
 }
 
 export default EventDetailsPage;

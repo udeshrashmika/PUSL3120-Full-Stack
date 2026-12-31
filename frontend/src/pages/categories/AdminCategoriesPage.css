@@ -1,0 +1,26 @@
+.category-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.category-heading h1 { margin: 0 0 8px; }
+.category-heading p, .category-toolbar p { margin: 0; color: var(--auth-muted); }
+.category-add { padding: 12px 24px; border: 0; border-radius: 9px; background: var(--auth-primary); color: #ffffff; font-weight: 600; }
+.category-card { background: #ffffff; border: 1px solid var(--auth-border); border-radius: 12px; overflow: hidden; }
+.category-toolbar { padding: 16px; }
+.category-toolbar h2 { margin: 0 0 4px; font-size: 20px; }
+.category-search { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+.category-search input { width: 100%; max-width: 320px; padding: 12px; border: 1px solid var(--auth-border); border-radius: 8px; }
+.category-scroll { overflow-x: auto; }
+.category-table { width: 100%; min-width: 480px; border-collapse: collapse; text-align: left; }
+.category-table th, .category-table td { padding: 12px 16px; border-bottom: 1px solid var(--auth-border); }
+.category-table th { background: #f8f8fc; color: var(--auth-muted); font-size: 12px; text-transform: uppercase; }
+.category-table button { margin-right: 6px; padding: 8px 12px; border: 1px solid var(--auth-border); border-radius: 7px; background: #ffffff; cursor: pointer; }
+.category-table button.category-remove { border-color: transparent; background: #fce8e8; color: #b91c1c; }
+.category-add:disabled, .category-table button:disabled { opacity: 0.6; cursor: not-allowed; }
+.category-add { cursor: pointer; }
+.category-dialog { width: min(420px, calc(100% - 32px)); padding: 24px; border: 0; border-radius: 14px; color: var(--auth-text); }
+.category-dialog::backdrop { background: rgba(25, 25, 46, 0.55); }
+.category-dialog h2 { margin: 0 0 16px; }
+.category-dialog label { display: block; margin-bottom: 6px; font-weight: 600; }
+.category-dialog input, .category-dialog textarea { box-sizing: border-box; width: 100%; padding: 11px; border: 1px solid var(--auth-border); border-radius: 8px; font: inherit; }
+.category-dialog p { min-height: 18px; margin: 4px 0 8px; color: #b91c1c; font-size: 13px; }
+.category-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.category-dialog-actions button { padding: 10px 20px; border: 1px solid var(--auth-border); border-radius: 8px; background: #ffffff; cursor: pointer; }
+.category-dialog-actions .category-save { border-color: var(--auth-primary); background: var(--auth-primary); color: #ffffff; }
