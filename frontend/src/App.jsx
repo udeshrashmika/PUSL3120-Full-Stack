@@ -1,3 +1,4 @@
+import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage.jsx";
 
 import { useEffect, useState } from "react";
 import DiscoverEventsPage from "./pages/events/DiscoverEventsPage.jsx";
@@ -46,6 +47,8 @@ function App() {
         return () => controller.abort();
 
     }, []);
+
+    if (window.location.pathname === "/forgot-password") { return <ForgotPasswordPage />; }
 
     if (window.location.pathname === "/discover") {
         return <DiscoverEventsPage />;
